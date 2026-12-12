@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia — The Gilded Labyrinth</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(1200px 700px at 30% 20%, #123524 0%, #071a10 55%, #030d07 100%);
+    color: #f3e9c8; font-family: Georgia, 'Times New Roman', serif;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  #stage { position: relative; width: min(1280px, 100vw); aspect-ratio: 1280 / 800; }
+  canvas { width: 100%; height: 100%; display: block; border-radius: 14px;
+           box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 2px rgba(212,175,55,.35); }
+  .panel {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 14px;
+    background: radial-gradient(700px 460px at 50% 42%, rgba(6,26,15,.55), rgba(3,13,7,.88));
+    border-radius: 14px; padding: 32px;
+  }
+  .panel[hidden] { display: none; }
+  .kicker { letter-spacing: .42em; font-size: 13px; color: #d4af37; text-transform: uppercase; }
+  h1 { font-size: 76px; line-height: .95; color: #ffe9a8; text-shadow: 0 4px 30px rgba(212,175,55,.45); font-weight: normal; }
+  h1 .sub { display: block; font-size: 30px; letter-spacing: .3em; color: #bfe3c8; margin-top: 10px; }
+  .story { max-width: 640px; font-size: 18px; line-height: 1.55; color: #e8dcb4; font-style: italic; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  button {
+    font-family: inherit; font-size: 17px; cursor: pointer; color: #1c1405;
+    background: linear-gradient(180deg, #ffe9a8, #d4af37); border: 1px solid #8a6d1f;
+    border-radius: 999px; padding: 12px 26px; box-shadow: 0 6px 22px rgba(212,175,55,.35);
+  }
+  button:hover { filter: brightness(1.08); }
+  button.ghost { background: rgba(10,40,24,.8); color: #ffe9a8; border-color: rgba(212,175,55,.6); box-shadow: none; }
+  button.on { outline: 3px solid #fff3c4; }
+  .keys { font-size: 14.5px; color: #a9cbb2; line-height: 1.7; }
+  .keys b { color: #ffe9a8; font-weight: normal; border: 1px solid rgba(212,175,55,.5);
+            border-radius: 5px; padding: 0 7px; background: rgba(0,0,0,.35); }
+  #winStats { font-size: 21px; line-height: 1.75; color: #f3e9c8; }
+  #winStats .big { font-size: 34px; color: #ffe9a8; }
+  .stars { font-size: 44px; color: #ffd75e; letter-spacing: .25em; text-shadow: 0 0 24px rgba(255,215,94,.8); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1280" height="800"></canvas>
+
+  <div class="panel" id="menu">
+    <div class="kicker">A maze of hedge, gold &amp; fireflies</div>
+    <h1>AURELIA<span class="sub">THE GILDED LABYRINTH</span></h1>
+    <p class="story">The sunken garden has swallowed its golden key. Walk the hedge
+      maze by lantern-light, gather the sun-gems, claim the key — and reach the
+      glowing gate before the fireflies go out. Your map fills in as you explore.</p>
+    <div class="row" id="levels">
+      <button data-level="0" class="ghost on">🌿 Garden · easy</button>
+      <button data-level="1" class="ghost">🏛 Temple · medium</button>
+      <button data-level="2" class="ghost">🌌 Abyss · hard</button>
+    </div>
+    <div class="row"><button id="startBtn">▶ &nbsp;Enter the labyrinth</button></div>
+    <p class="keys"><b>W A S D</b> / <b>←↑↓→</b> walk &nbsp;·&nbsp; <b>click</b> a path to walk there
+      &nbsp;·&nbsp; <b>H</b> hint (−150) &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute</p>
+  </div>
+
+  <div class="panel" id="win" hidden>
+    <div class="kicker">The gate swings open</div>
+    <div class="stars" id="winStars">★★★</div>
+    <h1 style="font-size:56px">You escaped Aurelia</h1>
+    <div id="winStats"></div>
+    <div class="row">
+      <button id="nextBtn">Next labyrinth →</button>
+      <button id="againBtn" class="ghost">Play again</button>
+      <button id="menuBtn" class="ghost">Menu</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
